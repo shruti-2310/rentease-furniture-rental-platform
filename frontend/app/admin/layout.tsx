@@ -1,0 +1,22 @@
+import { Suspense } from "react";
+
+// Auth-gated client dashboards: the shell renders only after the session check, so these
+// routes intentionally block on navigation (opt out of instant-navigation validation).
+export const instant = false;
+
+import { Loader2 } from "lucide-react";
+import { AdminShell } from "@/components/dashboard/role-shells";
+
+export default function AdminLayout({ children }: LayoutProps<"/admin">) {
+  return (
+    <Suspense
+      fallback={
+        <div className="grid min-h-svh place-items-center">
+          <Loader2 className="size-6 animate-spin text-muted-foreground" aria-label="Loading" />
+        </div>
+      }
+    >
+      <AdminShell>{children}</AdminShell>
+    </Suspense>
+  );
+}

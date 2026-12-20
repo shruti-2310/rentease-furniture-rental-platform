@@ -1,0 +1,157 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-body);
+  --font-mono: var(--font-geist-mono);
+  --font-heading: var(--font-display);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-sage: var(--sage);
+  --color-beige: var(--beige);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/*
+ * RentEase design tokens.
+ * Forest #173D32 · Beige #EDE7DC · Off-white #F8F7F3 · Surface #FFFFFF
+ * Charcoal #252A27 · Sage #A8B9A5
+ */
+:root {
+  --forest: #173d32;
+  --beige: #ede7dc;
+  --sage: #a8b9a5;
+
+  --background: #f8f7f3;
+  --foreground: #252a27;
+  --card: #ffffff;
+  --card-foreground: #252a27;
+  --popover: #ffffff;
+  --popover-foreground: #252a27;
+  --primary: #173d32;
+  --primary-foreground: #f8f7f3;
+  --secondary: #ede7dc;
+  --secondary-foreground: #252a27;
+  --muted: #efede7;
+  --muted-foreground: #5d655f;
+  --accent: #e4ebe2;
+  --accent-foreground: #173d32;
+  --destructive: #b4372b;
+  --success: #2f7a4f;
+  --warning: #a86412;
+  --border: #e2ded4;
+  --input: #d9d4c8;
+  --ring: #5e7f6f;
+  /* Chart series: validated categorical slots (CVD-safe) — see dataviz validator */
+  --chart-1: #257de0;
+  --chart-2: #f47230;
+  --chart-3: #c49a6c;
+  --chart-4: #a8b9a5;
+  --chart-5: #7c5a3c;
+  --radius: 0.75rem;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #252a27;
+  --sidebar-primary: #173d32;
+  --sidebar-primary-foreground: #f8f7f3;
+  --sidebar-accent: #eef2ec;
+  --sidebar-accent-foreground: #173d32;
+  --sidebar-border: #e8e4da;
+  --sidebar-ring: #5e7f6f;
+}
+
+.dark {
+  --beige: #2b2a25;
+  --sage: #7f957c;
+
+  --background: #121614;
+  --foreground: #ecebe6;
+  --card: #1a1f1c;
+  --card-foreground: #ecebe6;
+  --popover: #1a1f1c;
+  --popover-foreground: #ecebe6;
+  --primary: #9cc2ad;
+  --primary-foreground: #0f241d;
+  --secondary: #2b2a25;
+  --secondary-foreground: #ecebe6;
+  --muted: #222824;
+  --muted-foreground: #a3aba5;
+  --accent: #223a31;
+  --accent-foreground: #d6e6dc;
+  --destructive: #e8766a;
+  --success: #6cc191;
+  --warning: #e0a85a;
+  --border: #2c332f;
+  --input: #353d38;
+  --ring: #7fa592;
+  --chart-1: #338ced;
+  --chart-2: #e76624;
+  --chart-3: #d4ad80;
+  --chart-4: #c6d3c3;
+  --chart-5: #a37a55;
+  --sidebar: #161b18;
+  --sidebar-foreground: #ecebe6;
+  --sidebar-primary: #9cc2ad;
+  --sidebar-primary-foreground: #0f241d;
+  --sidebar-accent: #223a31;
+  --sidebar-accent-foreground: #d6e6dc;
+  --sidebar-border: #262d29;
+  --sidebar-ring: #7fa592;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  button:not(:disabled), [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+  html {
+    @apply font-sans;
+  }
+  h1, h2, h3 {
+    @apply font-heading tracking-tight;
+  }
+}
