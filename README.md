@@ -59,16 +59,9 @@ The demo data includes:
 - 7 room and move-in packages, coupons, FAQs and testimonials
 - orders and rentals created through the real workflows: active rentals, a completed return with deposit refund, a damage claim awaiting review, an extension request, a return request, bookings awaiting confirmation, a scheduled delivery, maintenance tickets, monthly bills and reviews
 
-| Role | Email | Password |
-|---|---|---|
-| Super admin | `admin@rentease.dev` | `DevAdmin@123` |
-| Customer | `riya@customer.rentease.dev` (also `aarav@`, `ananya@`, `vikram@`, `sneha@` on the same domain) | `Demo@1234` |
-| Vendor | `shanti@vendor.rentease.dev` (also `coolair@`, `urbannest@`, `gujhome@`; `newco@` is pending) | `Vendor@1234` |
-| Delivery staff | `ravi@staff.rentease.dev` (also `imran@`, `pooja@`) | `Staff@1234` |
+The demo data has sign-in accounts for every role (super admin, customers, vendors, delivery staff). Their sign-in details are shared separately with reviewers and are not listed here. In in-memory mode the server also prints the development admin login in its log at boot.
 
-These credentials exist only in development data. Never create them in production.
-
-**Development-only admin:** in in-memory mode the server creates `admin@rentease.dev` / `DevAdmin@123` on every boot and prints it in the log. It is never created when `MONGODB_URI` is set or when `NODE_ENV=production`. For a real database, use `npm run create-admin -- --email you@example.com --password '<strong password>' --name 'Your Name'`.
+These accounts exist only in development data. They are never created when `NODE_ENV=production`. For a real database, create your own admin with `npm run create-admin -- --email you@example.com --password '<strong password>' --name 'Your Name'`.
 
 The frontend never calls the API cross-origin. Next.js rewrites `/api/v1/*` and `/uploads/*` to `BACKEND_URL`, so auth cookies stay first-party.
 
