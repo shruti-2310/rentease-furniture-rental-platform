@@ -1,3 +1,4 @@
+import path from 'node:path';
 import express from 'express';
 import helmet from 'helmet';
 import compression from 'compression';
@@ -47,19 +48,20 @@ export function createApp() {
   );
 
   // Locally stored uploads (STORAGE_DRIVER=local). Cloudinary URLs are absolute.
-  app.use(
-    '/uploads',
-    express.static(UPLOAD_ROOT, {
-      maxAge: '7d',
-      index: false,
-      dotfiles: 'deny',
-      // Files are only ever displayed as images: block scripts even inside SVGs.
-      setHeaders: (res) => {
-        res.setHeader('Content-Security-Policy', "default-src 'none'; style-src 'unsafe-inline'; sandbox");
-        res.setHeader('X-Content-Type-Options', 'nosniff');
-      },
-    }),
-  );
+  const staticOptions = {
+    maxAge: '7d',
+    index: false,
+    dotfiles: 'deny' as const,
+    // Files are only ever displayed as images: block scripts even inside SVGs.
+    setHeaders: (res: express.Response) => {
+      res.setHeader('Content-Security-Policy', "default-src 'none'; style-src 'unsafe-inline'; sandbox");
+      res.setHeader('X-Content-Type-Options', 'nosniff');
+    },
+  };
+  app.use('/uploads', express.static(UPLOAD_ROOT, staticOptions));
+  // Demo-data illustrations ship with the code (assets/demo), so a server whose disk starts empty
+  // (e.g. a fresh cloud deploy) still serves the images of a database seeded elsewhere.
+  app.use('/uploads/seed', express.static(path.resolve(process.cwd(), 'assets', 'demo'), staticOptions));
 
   app.use('/api/v1', apiRouter);
 

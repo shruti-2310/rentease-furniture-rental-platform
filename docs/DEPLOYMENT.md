@@ -31,6 +31,7 @@ Health check path: `/api/v1/health`
 
 ## 4. After the first deploy
 - Run the seed script **only** against non-production databases.
+- **Demo deployment** (a public showcase with sample data): run the seed once from your own machine, with `MONGODB_URI` pointing at the demo database and `NODE_ENV` left at `development` (`npm run seed` in `backend`). The demo illustrations ship with the code in `backend/assets/demo` and are served at `/uploads/seed/*`, so the deployed server shows them even though its disk starts empty. Then set a strong admin password with `npm run create-admin`. Never point the seed at a database with real customers.
 - Leave `E2E_TEST_HOOKS` unset (or `false`) on every deployed server. The API refuses to start in production with it set to `true`.
 - Create the first admin account with `npm run create-admin` (added in Phase 1). Never use the demo credentials in production.
 
